@@ -1,9 +1,24 @@
+import type { Metadata } from 'next';
+import { hasLocale } from 'next-intl';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import * as Fi from 'react-icons/fi';
+import { buildPageMetadata } from '@/i18n/metadata';
 import { Link } from '@/i18n/navigation';
+import { routing } from '@/i18n/routing';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import OpenSourceCta from '@/components/OpenSourceCta';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
+  const t = await getTranslations({ locale, namespace: 'meta' });
+  return buildPageMetadata(locale, '', t('homeTitle'), t('homeDescription'));
+}
 
 export default async function Home({
   params,
@@ -12,7 +27,11 @@ export default async function Home({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations('home');
+  const [t, cost, nav] = await Promise.all([
+    getTranslations('home'),
+    getTranslations('costPage'),
+    getTranslations('nav'),
+  ]);
 
   const features = [
     { icon: Fi.FiDollarSign, title: t('feature1Title'), body: t('feature1Body') },
@@ -24,6 +43,12 @@ export default async function Home({
     { icon: Fi.FiLayers, title: t('step2Title'), body: t('step2Body') },
     { icon: Fi.FiTarget, title: t('step3Title'), body: t('step3Body') },
     { icon: Fi.FiFileText, title: t('step4Title'), body: t('step4Body') },
+  ];
+  const guides = [
+    { href: '/blog/project-cost-calculation', title: cost('guide4Title') },
+    { href: '/cost-to-build/navigation-app', title: cost('moreEstimatesTitle', { name: 'Google Maps' }) },
+    { href: '/cost-to-build/event-management-app', title: cost('moreEstimatesTitle', { name: 'Eventbrite' }) },
+    { href: '/cost-to-build/uber-like-app', title: cost('moreEstimatesTitle', { name: 'Uber' }) },
   ];
 
   const faqSchema = {
@@ -49,7 +74,7 @@ export default async function Home({
             {t('heroLead')}{' '}
             <span className="relative inline-block">
               <span className="relative !z-20">{t('heroHighlight')}</span>
-              <svg className="absolute -bottom-1 left-0 w-full h-7 pointer-events-none overflow-visible" viewBox="0 0 600 40" preserveAspectRatio="none" style={{ zIndex: 1 }}>
+              <svg aria-hidden className="absolute -bottom-1 left-0 w-full h-7 pointer-events-none overflow-visible" viewBox="0 0 600 40" preserveAspectRatio="none" style={{ zIndex: 1 }}>
                 <path d="M 0 28 Q 50 12, 100 32 Q 150 15, 200 28 Q 250 18, 300 30 Q 350 16, 400 28 Q 450 20, 500 30 Q 550 18, 600 26" stroke="#FFEB3B" strokeWidth="21" fill="none" strokeLinecap="round" strokeLinejoin="round" opacity="1" strokeDasharray="600" strokeDashoffset="600" className="marker-path" />
               </svg>
             </span>
@@ -69,7 +94,7 @@ export default async function Home({
               <div className="inline-flex items-center justify-center w-14 h-14 bg-primary-50 rounded-lg mb-4 border border-jira-border">
                 <f.icon className="text-3xl text-jira-blue" />
               </div>
-              <h3 className="text-lg font-semibold mb-2 text-jira-darkBlue">{f.title}</h3>
+              <h2 className="text-lg font-semibold mb-2 text-jira-darkBlue">{f.title}</h2>
               <p className="text-jira-textSecondary text-sm">{f.body}</p>
             </div>
           ))}
@@ -91,6 +116,23 @@ export default async function Home({
             ))}
           </div>
         </div>
+
+        <section aria-labelledby="cost-guides-heading" className="mt-12 sm:mt-16 max-w-4xl mx-auto">
+          <div className="flex flex-wrap items-baseline justify-between gap-3 mb-5">
+            <h2 id="cost-guides-heading" className="text-2xl sm:text-3xl font-bold text-jira-darkBlue">{cost('relatedGuidesHeading')}</h2>
+            <Link href="/blog" className="text-jira-blue font-medium hover:underline">{nav('blog')}</Link>
+          </div>
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {guides.map(({ href, title }) => (
+              <li key={href}>
+                <Link href={href} className="card h-full flex items-center justify-between gap-3 font-medium text-jira-blue hover:underline">
+                  {title}
+                  <Fi.FiArrowRight className="shrink-0" aria-hidden />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         <div className="mt-12 sm:mt-16 md:mt-20 max-w-4xl mx-auto">
           <h2 className="text-2xl sm:text-3xl font-bold text-center mb-8 sm:mb-12 text-jira-darkBlue px-2">{t('faqTitle')}</h2>

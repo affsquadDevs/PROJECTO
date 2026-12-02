@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { hasLocale } from 'next-intl';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
-import { buildAlternates } from '@/i18n/metadata';
-import type { Locale } from '@/i18n/routing';
+import { buildPageMetadata } from '@/i18n/metadata';
+import { locales } from '@/i18n/routing';
 
 export async function generateMetadata({
   params,
@@ -11,12 +13,9 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
+  if (!hasLocale(locales, locale)) notFound();
   const t = await getTranslations({ locale, namespace: 'meta' });
-  return {
-    title: t('contactTitle'),
-    description: t('contactDescription'),
-    alternates: buildAlternates(locale as Locale, '/contact'),
-  };
+  return buildPageMetadata(locale, '/contact', t('contactTitle'), t('contactDescription'));
 }
 
 export default async function ContactPage({

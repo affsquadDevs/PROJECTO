@@ -1,23 +1,63 @@
-import { locales, defaultLocale, indexedLocales, type Locale } from './routing';
+import type { Metadata } from 'next';
+import { defaultLocale, indexedLocales, isIndexed, localePath, type Locale } from './routing';
 
 export const SITE = 'https://projecto-calculator.com';
 export const BRAND = 'Projecto Calculator';
+export const DEFAULT_SOCIAL_IMAGE = '/og-image.png';
 
-// Build the locale URL for a given path. `path` is the route WITHOUT the locale
-// prefix, e.g. '' (home), '/about', '/blog/foo'. English (default) has no prefix.
 export function localeUrl(locale: Locale, path = ''): string {
-  const clean = path === '/' ? '' : path;
-  return locale === defaultLocale
-    ? `${SITE}${clean || '/'}`
-    : `${SITE}/${locale}${clean}`;
+  return `${SITE}${localePath(locale, path)}`;
 }
 
-// canonical (current locale) + hreflang alternates. During the staged rollout we
-// only advertise hreflang among indexed locales (avoids hreflang→noindex conflicts).
-export function buildAlternates(locale: Locale, path = '') {
-  const languages: Record<string, string> = {
-    'x-default': localeUrl(defaultLocale, path),
+export function buildLanguageAlternates(path: string, availableLocales: readonly Locale[] = indexedLocales) {
+  const languages: Record<string, string> = {};
+  for (const locale of indexedLocales) {
+    if (availableLocales.includes(locale)) languages[locale] = localeUrl(locale, path);
+  }
+  if (languages[defaultLocale]) languages['x-default'] = languages[defaultLocale];
+  return languages;
+}
+
+export function buildPageMetadata(
+  locale: Locale,
+  path: string,
+  title: string,
+  description: string,
+  {
+    type = 'website',
+    image = DEFAULT_SOCIAL_IMAGE,
+    publishedTime,
+    availableLocales = indexedLocales,
+  }: {
+    type?: 'article' | 'website';
+    image?: string;
+    publishedTime?: string;
+    availableLocales?: readonly Locale[];
+  } = {},
+): Metadata {
+  const url = localeUrl(locale, path);
+  const { language, region } = new Intl.Locale(locale).maximize();
+  const social = {
+    title,
+    description,
+    url,
+    siteName: BRAND,
+    locale: `${language}_${region}`,
+    images: image === DEFAULT_SOCIAL_IMAGE
+      ? [{ url: image, width: 1200, height: 630, alt: BRAND }]
+      : [{ url: image }],
   };
-  for (const l of indexedLocales) languages[l] = localeUrl(l, path);
-  return { canonical: localeUrl(locale, path), languages };
+
+  return {
+    title: path === '' ? { absolute: title } : title,
+    description,
+    alternates: {
+      canonical: url,
+      languages: isIndexed(locale) ? buildLanguageAlternates(path, availableLocales) : undefined,
+    },
+    openGraph: type === 'article'
+      ? { ...social, type, publishedTime }
+      : { ...social, type },
+    twitter: { card: 'summary_large_image', title, description, images: [image] },
+  };
 }

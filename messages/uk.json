@@ -680,11 +680,11 @@
     "breadcrumbCurrent": "Вартість створення застосунку на кшталт {name}"
   },
   "blogIndex": {
-    "heading": "Blog",
-    "costEstimate": "Cost Estimate",
-    "readMore": "Read more",
-    "previous": "Previous",
-    "next": "Next",
-    "pageInfo": "Page {current} of {total}"
+    "heading": "Блог",
+    "costEstimate": "Оцінка вартості",
+    "readMore": "Читати далі",
+    "previous": "Попередня",
+    "next": "Наступна",
+    "pageInfo": "Сторінка {current} з {total}"
   }
 }

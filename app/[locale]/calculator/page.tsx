@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { hasLocale } from 'next-intl';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
-import { routing, type Locale } from '@/i18n/routing';
-import { buildAlternates } from '@/i18n/metadata';
+import { routing } from '@/i18n/routing';
+import { buildPageMetadata, DEFAULT_SOCIAL_IMAGE, localeUrl, SITE } from '@/i18n/metadata';
 import CalculatorClient from './CalculatorClient';
 
 export function generateStaticParams() {
@@ -14,12 +16,9 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
   const t = await getTranslations({ locale, namespace: 'meta' });
-  return {
-    title: t('calculatorTitle'),
-    description: t('calculatorDescription'),
-    alternates: buildAlternates(locale as Locale, '/calculator'),
-  };
+  return buildPageMetadata(locale, '/calculator', t('calculatorTitle'), t('calculatorDescription'));
 }
 
 export default async function CalculatorPage({
@@ -28,6 +27,29 @@ export default async function CalculatorPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  return <CalculatorClient />;
+  const t = await getTranslations('meta');
+  const url = localeUrl(locale, '/calculator');
+  const webApplication = {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    '@id': `${url}#webapp`,
+    name: t('calculatorTitle'),
+    description: t('calculatorDescription'),
+    url,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    offers: { '@type': 'Offer', price: 0 },
+    publisher: { '@id': `${SITE}/#organization` },
+    image: `${SITE}${DEFAULT_SOCIAL_IMAGE}`,
+    inLanguage: locale,
+  };
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webApplication) }} />
+      <CalculatorClient />
+    </>
+  );
 }

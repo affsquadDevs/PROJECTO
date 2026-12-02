@@ -98,9 +98,9 @@ export default function CalculatorClient() {
       <header className="bg-white border-b border-jira-border sticky top-0 z-50">
         <div className="container mx-auto px-3 sm:px-4 py-2">
           <div className="flex items-center justify-between gap-2">
-            <Link href="/" className="flex items-center space-x-1.5 sm:space-x-2 text-jira-textSecondary hover:text-jira-blue transition-colors text-xs sm:text-sm">
+            <Link href="/" aria-label={t('home')} className="flex items-center space-x-1.5 sm:space-x-2 text-jira-textSecondary hover:text-jira-blue transition-colors text-xs sm:text-sm">
               <FiHome className="text-sm sm:text-base" />
-              <span className="hidden xs:inline">{t('home')}</span>
+              <span className="hidden sm:inline">{t('home')}</span>
             </Link>
 
             <h1 className="text-xs sm:text-sm font-semibold text-jira-darkBlue text-center flex-1 px-2">
@@ -110,6 +110,7 @@ export default function CalculatorClient() {
 
             <button
               onClick={() => setShowResetConfirm(true)}
+              aria-label={t('reset')}
               className="flex items-center space-x-1 text-jira-textSecondary hover:text-jira-error transition-colors text-xs sm:text-sm"
             >
               <FiRefreshCw className="text-sm sm:text-base" />
@@ -127,6 +128,8 @@ export default function CalculatorClient() {
               <button
                 key={step.id}
                 onClick={() => setCurrentStep(index)}
+                aria-label={t(step.titleKey)}
+                aria-current={index === currentStep ? 'step' : undefined}
                 className={`flex items-center gap-1 sm:gap-2 px-2 sm:px-3 py-2 sm:py-3 text-xs sm:text-sm font-medium transition-all border-b-2 whitespace-nowrap ${
                   index === currentStep
                     ? 'text-jira-blue border-jira-blue'
@@ -161,7 +164,7 @@ export default function CalculatorClient() {
               <div className="flex items-center space-x-2 flex-1">
                 <Fi.FiZap className="text-base sm:text-lg text-jira-blue flex-shrink-0" />
                 <div>
-                  <h3 className="font-medium text-xs sm:text-sm text-jira-darkBlue">{t('quickStartTitle')}</h3>
+                  <h2 className="font-medium text-xs sm:text-sm text-jira-darkBlue">{t('quickStartTitle')}</h2>
                   <p className="text-xs text-jira-textSecondary">
                     {t('quickStartBody')}
                   </p>
@@ -223,7 +226,7 @@ export default function CalculatorClient() {
             </div>
 
             {currentStep === 0 && team.length === 0 && (
-              <div className="text-center mt-4 text-jira-warning font-medium text-sm">
+              <div className="text-center mt-4 text-amber-800 font-medium text-sm">
                 {t('addMemberWarning')}
               </div>
             )}
@@ -234,7 +237,7 @@ export default function CalculatorClient() {
       {showResetConfirm && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded shadow-jira-lg max-w-md w-full p-4 sm:p-6">
-            <h3 className="text-lg font-semibold mb-3 text-jira-darkBlue">{t('resetConfirmTitle')}</h3>
+            <h2 className="text-lg font-semibold mb-3 text-jira-darkBlue">{t('resetConfirmTitle')}</h2>
             <p className="text-jira-textSecondary mb-6 text-sm">
               {t('resetConfirmBody')}
             </p>
@@ -310,7 +313,7 @@ export default function CalculatorClient() {
             </div>
 
             <div>
-              <h3 className="text-jira-darkBlue font-semibold mb-4 text-sm uppercase tracking-wide">{t('footer.navigation')}</h3>
+              <h2 className="text-jira-darkBlue font-semibold mb-4 text-sm uppercase tracking-wide">{t('footer.navigation')}</h2>
               <ul className="space-y-3 text-sm">
                 <li>
                   <Link href="/" className="text-jira-textSecondary hover:text-jira-blue transition-colors">
@@ -337,7 +340,7 @@ export default function CalculatorClient() {
             </div>
 
             <div>
-              <h3 className="text-jira-darkBlue font-semibold mb-4 text-sm uppercase tracking-wide">{t('footer.legal')}</h3>
+              <h2 className="text-jira-darkBlue font-semibold mb-4 text-sm uppercase tracking-wide">{t('footer.legal')}</h2>
               <ul className="space-y-3 text-sm">
                 <li>
                   <Link href="/blog/privacy-policy" className="text-jira-textSecondary hover:text-jira-blue transition-colors">
@@ -354,7 +357,7 @@ export default function CalculatorClient() {
             </div>
 
             <div className="sm:col-span-2 lg:col-span-1">
-              <h3 className="text-jira-darkBlue font-semibold mb-4 text-sm uppercase tracking-wide">{t('footer.guidesTitle')}</h3>
+              <h2 className="text-jira-darkBlue font-semibold mb-4 text-sm uppercase tracking-wide">{t('footer.guidesTitle')}</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-x-6 gap-y-3">
                 <ul className="space-y-3 text-sm">
                   <li>

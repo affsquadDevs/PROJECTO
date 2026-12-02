@@ -681,10 +681,10 @@
   },
   "blogIndex": {
     "heading": "Blog",
-    "costEstimate": "Cost Estimate",
-    "readMore": "Read more",
-    "previous": "Previous",
-    "next": "Next",
-    "pageInfo": "Page {current} of {total}"
+    "costEstimate": "Odhad nákladů",
+    "readMore": "Číst dále",
+    "previous": "Předchozí",
+    "next": "Další",
+    "pageInfo": "Strana {current} z {total}"
   }
 }

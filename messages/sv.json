@@ -680,11 +680,11 @@
     "breadcrumbCurrent": "Kostnad för att bygga en app som {name}"
   },
   "blogIndex": {
-    "heading": "Blog",
-    "costEstimate": "Cost Estimate",
-    "readMore": "Read more",
-    "previous": "Previous",
-    "next": "Next",
-    "pageInfo": "Page {current} of {total}"
+    "heading": "Blogg",
+    "costEstimate": "Kostnadsuppskattning",
+    "readMore": "Läs mer",
+    "previous": "Föregående",
+    "next": "Nästa",
+    "pageInfo": "Sida {current} av {total}"
   }
 }
