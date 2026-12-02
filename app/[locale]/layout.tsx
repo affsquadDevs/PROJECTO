@@ -72,13 +72,25 @@ export default async function LocaleLayout({
             `,
           }}
         />
-        {/* The AdSense tag also loads published privacy messages for this site. */}
-        <meta name="google-adsense-account" content={ADSENSE_CLIENT} />
-        <script
-          async
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
-          crossOrigin="anonymous"
-        />
+        {process.env.PROJECTO_ADSENSE_ENABLED === 'true' && (
+          <>
+            <meta name="google-adsense-account" content={ADSENSE_CLIENT} />
+            {/* Check the browser origin before loading AdSense and its privacy messages. */}
+            <script
+              dangerouslySetInnerHTML={{
+                __html: `
+                  if (window.location.origin === ${JSON.stringify(SITE)}) {
+                    const script = document.createElement('script');
+                    script.async = true;
+                    script.crossOrigin = 'anonymous';
+                    script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}';
+                    document.head.appendChild(script);
+                  }
+                `,
+              }}
+            />
+          </>
+        )}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
