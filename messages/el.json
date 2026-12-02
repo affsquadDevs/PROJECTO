@@ -680,11 +680,11 @@
     "breadcrumbCurrent": "Κόστος Δημιουργίας μιας Εφαρμογής σαν το {name}"
   },
   "blogIndex": {
-    "heading": "Blog",
-    "costEstimate": "Cost Estimate",
-    "readMore": "Read more",
-    "previous": "Previous",
-    "next": "Next",
-    "pageInfo": "Page {current} of {total}"
+    "heading": "Ιστολόγιο",
+    "costEstimate": "Εκτίμηση κόστους",
+    "readMore": "Διαβάστε περισσότερα",
+    "previous": "Προηγούμενη",
+    "next": "Επόμενη",
+    "pageInfo": "Σελίδα {current} από {total}"
   }
 }

@@ -1,5 +1,5 @@
 import { articles, type Article } from '@/data/articles';
-import { defaultLocale, type Locale } from '@/i18n/routing';
+import { defaultLocale, localePath, locales, type Locale } from '@/i18n/routing';
 
 import pl from './articles/pl.json';
 import es from './articles/es.json';
@@ -26,6 +26,17 @@ const EN: Record<string, EnSource> = enSource as Record<string, EnSource>;
 
 function baseArticle(slug: string): Article | undefined {
   return articles.find((a) => a.slug === slug);
+}
+
+export function getArticleLocales(slug: string): Locale[] {
+  const source = EN[slug];
+  if (!source?.bodyHtml) return [];
+
+  return locales.filter((locale) => {
+    if (locale === defaultLocale) return true;
+    const body = OVERLAYS[locale]?.[slug]?.bodyHtml;
+    return body && body !== source.bodyHtml;
+  });
 }
 
 // Localized title/excerpt for listings + metadata.
@@ -59,5 +70,5 @@ export function getArticleBody(
 // Prefix root-relative internal links with the locale (English has no prefix).
 export function localizeHtmlLinks(html: string, locale: Locale): string {
   if (locale === defaultLocale) return html;
-  return html.replace(/href="\/(?!\/)/g, `href="/${locale}/`);
+  return html.replace(/href="(\/(?!\/)[^"]*)"/g, (_, href) => `href="${localePath(locale, href)}"`);
 }

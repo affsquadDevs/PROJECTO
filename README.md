@@ -15,13 +15,15 @@ Professional web application for estimating cost and time for web and mobile pro
 
 ## Technologies
 
-- **Next.js 14** - React framework
+- **Next.js 15** - React framework
 - **TypeScript** - Type safety
 - **Tailwind CSS** - Styling
 - **Zustand** - State management
 - **React Icons** - Icons
 
 ## Installation
+
+Requires Node.js 20.9 or later.
 
 1. Install dependencies:
 ```bash

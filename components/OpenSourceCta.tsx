@@ -2,7 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import { SiGithub } from 'react-icons/si';
 import { Link } from '@/i18n/navigation';
 
-const STACK = ['Next.js 14', 'TypeScript', 'React', 'Tailwind CSS', 'Zustand', 'jsPDF', 'React Icons'];
+const STACK = ['Next.js', 'TypeScript', 'React', 'Tailwind CSS', 'Zustand', 'jsPDF', 'React Icons'];
 
 export default async function OpenSourceCta() {
   const t = await getTranslations('openSource');

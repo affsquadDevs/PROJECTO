@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { hasLocale } from 'next-intl';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
-import { buildAlternates } from '@/i18n/metadata';
-import type { Locale } from '@/i18n/routing';
+import { buildPageMetadata } from '@/i18n/metadata';
+import { locales } from '@/i18n/routing';
 
 export async function generateMetadata({
   params,
@@ -12,12 +14,9 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
+  if (!hasLocale(locales, locale)) notFound();
   const t = await getTranslations({ locale, namespace: 'meta' });
-  return {
-    title: t('cookieTitle'),
-    description: t('cookieDescription'),
-    alternates: buildAlternates(locale as Locale, '/cookie-policy'),
-  };
+  return buildPageMetadata(locale, '/cookie-policy', t('cookieTitle'), t('cookieDescription'));
 }
 
 export default async function CookiePolicyPage({

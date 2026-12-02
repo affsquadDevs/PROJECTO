@@ -4,7 +4,19 @@ export interface Article {
   date: string;
   excerpt: string;
   heroImage?: string;
-  isCostEstimate?: boolean; // If true, links to /cost-to-build-[slug], otherwise /blog/[slug]
+  isCostEstimate?: boolean; // If true, links to /cost-to-build/[slug], otherwise /blog/[slug]
+}
+
+export const legacyBlogRedirects: Readonly<Record<string, string>> = {
+  'about-us': '/about',
+  'contact-us': '/contact',
+};
+
+export const policyArticleSlugs = new Set(['privacy-policy', 'terms-of-service']);
+
+export function articleDateToIso(date: string): string {
+  const [day, month, year] = date.split('/');
+  return `${year}-${month}-${day}`;
 }
 
 export const articles: Article[] = [

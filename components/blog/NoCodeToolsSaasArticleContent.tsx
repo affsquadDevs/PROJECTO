@@ -9,11 +9,11 @@ export default function NoCodeToolsSaasArticleContent() {
     <div className="prose prose-lg max-w-none">
       <div className="mb-8 -mx-4 sm:mx-0 not-prose">
         <img
-          src="/images/blog/no-code-tools-saas-development-cost-cover.png"
+          src="/images/blog/no-code-tools-saas-development-cost-cover.webp"
           alt="No-Code vs Custom SaaS Cost: what you save and what you do not — comparison illustration"
           className="w-full rounded-lg border border-jira-border"
-          width={1200}
-          height={630}
+          width={1024}
+          height={684}
         />
       </div>
 

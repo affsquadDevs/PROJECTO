@@ -1,16 +1,18 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 import { Link } from '@/i18n/navigation';
 import { notFound } from 'next/navigation';
+import { hasLocale } from 'next-intl';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { appEstimates, getAllAppSlugs, type AppEstimate, type CostBreakdownItem, type TimelinePhase, type FaqItem } from '@/data/appEstimates';
 import { getLocalizedApp, getLocalizedSections } from '@/data/i18n/cost';
-import { routing, type Locale } from '@/i18n/routing';
-import { buildAlternates, SITE } from '@/i18n/metadata';
+import { routing } from '@/i18n/routing';
+import { BRAND, buildPageMetadata, localeUrl, SITE } from '@/i18n/metadata';
 import { formatMoney } from '@/i18n/currency';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 
 export const dynamicParams = false;
+const publishDate = '2026-03-08';
 
 export function generateStaticParams() {
   const slugs = getAllAppSlugs();
@@ -23,20 +25,18 @@ export async function generateMetadata({
   params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
   const { locale, slug } = await params;
-  const app = getLocalizedApp(slug, locale as Locale);
-  if (!app) return {};
+  if (!hasLocale(routing.locales, locale)) notFound();
+  const app = getLocalizedApp(slug, locale);
+  if (!app) notFound();
   const t = await getTranslations({ locale, namespace: 'costPage' });
 
   const title = t('heroTitle', { name: app.appName });
-  const description = `${t('keyFeaturesIntro', { name: app.appName, category: app.category.toLowerCase(), count: app.keyFeatures.length, complexity: app.complexityLevel.toLowerCase() }).slice(0, 150)} ${formatMoney(app.totalCostMin, locale as Locale)}–${formatMoney(app.totalCostMax, locale as Locale)}.`;
-
-  return {
-    title,
-    description,
-    openGraph: { images: ['/og-image.png'], title, description, siteName: 'Projecto Calculator', type: 'article' },
-    twitter: { images: ['/og-image.png'], card: 'summary_large_image', title, description },
-    alternates: buildAlternates(locale as Locale, `/cost-to-build/${slug}`),
-  };
+  const cost = `${formatMoney(app.totalCostMin, locale)}–${formatMoney(app.totalCostMax, locale)}`;
+  const description = `${t('statFullBuild')} — ${cost}. ${app.description}`;
+  return buildPageMetadata(locale, `/cost-to-build/${slug}`, title, description, {
+    type: 'article',
+    publishedTime: publishDate,
+  });
 }
 
 export default async function CostToBuildPage({
@@ -45,19 +45,19 @@ export default async function CostToBuildPage({
   params: Promise<{ locale: string; slug: string }>;
 }) {
   const { locale, slug } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
 
-  const app = getLocalizedApp(slug, locale as Locale);
+  const app = getLocalizedApp(slug, locale);
   if (!app) notFound();
 
   const t = await getTranslations('costPage');
   const nav = await getTranslations('nav');
 
-  const fmt = (value: number) => formatMoney(value, locale as Locale);
-  const sections = getLocalizedSections(slug, locale as Locale);
-  const publishDate = '2026-03-08';
+  const fmt = (value: number) => formatMoney(value, locale);
+  const sections = getLocalizedSections(slug, locale);
   const publishedDisplay = new Date(publishDate).toLocaleDateString(locale, {
-    year: 'numeric', month: 'long', day: 'numeric',
+    year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC',
   });
 
   // Derived, app-specific metrics.
@@ -73,6 +73,7 @@ export default async function CostToBuildPage({
   const complexityLower = complexityLabel.toLowerCase();
   const mvpCostRange = `${fmt(app.mvpCostMin)}–${fmt(app.mvpCostMax)}`;
   const fullCostRange = `${fmt(app.totalCostMin)}–${fmt(app.totalCostMax)}`;
+  const url = localeUrl(locale, `/cost-to-build/${slug}`);
 
   // ── Structured data (localized) ──
   const blogPostingSchema = {
@@ -80,10 +81,10 @@ export default async function CostToBuildPage({
     headline: t('heroTitle', { name }),
     description: app.description,
     datePublished: publishDate, dateModified: publishDate, inLanguage: locale,
-    author: { '@type': 'Organization', name: 'Projecto Calculator', url: SITE },
-    publisher: { '@type': 'Organization', name: 'Projecto Calculator', logo: { '@type': 'ImageObject', url: `${SITE}/logo.png` } },
-    mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE}/cost-to-build/${slug}` },
-    articleSection: 'App Development Cost',
+    author: { '@type': 'Organization', name: BRAND, url: SITE },
+    publisher: { '@id': `${SITE}/#organization` },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    articleSection: category,
   };
   const faqSchema = {
     '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -92,9 +93,9 @@ export default async function CostToBuildPage({
   const breadcrumbSchema = {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: nav('home'), item: SITE },
-      { '@type': 'ListItem', position: 2, name: nav('blog'), item: `${SITE}/blog` },
-      { '@type': 'ListItem', position: 3, name: t('breadcrumbCurrent', { name }), item: `${SITE}/cost-to-build/${slug}` },
+      { '@type': 'ListItem', position: 1, name: nav('home'), item: localeUrl(locale) },
+      { '@type': 'ListItem', position: 2, name: nav('blog'), item: localeUrl(locale, '/blog') },
+      { '@type': 'ListItem', position: 3, name: t('breadcrumbCurrent', { name }), item: url },
     ],
   };
 
@@ -376,7 +377,7 @@ export default async function CostToBuildPage({
               <h2 id="related-apps-heading" className="text-2xl sm:text-3xl font-bold text-jira-darkBlue mb-6">{t('moreEstimatesHeading')}</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {appEstimates.filter((a: AppEstimate) => a.slug !== app.slug).map((a: AppEstimate) => {
-                  const la = getLocalizedApp(a.slug, locale as Locale)!;
+                  const la = getLocalizedApp(a.slug, locale)!;
                   return (
                     <Link key={a.slug} href={`/cost-to-build/${a.slug}`} className="card hover:shadow-jira-md transition-all duration-150 group">
                       <p className="text-xs font-semibold text-jira-blue uppercase tracking-wide mb-1 truncate">{la.category}</p>

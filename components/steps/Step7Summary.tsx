@@ -1,12 +1,11 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useCalculatorStore } from '@/store/calculator';
 import { ROLE_NAMES, LEVEL_NAMES } from '@/data/features';
 import { trackCalcFinished } from '@/utils/gtm';
 import * as FiIcons from 'react-icons/fi';
-import { exportToPDF } from '@/utils/exportPDF';
 import { AVAILABLE_FEATURES, FEATURE_CATEGORIES } from '@/data/features';
 
 const FiDownload = FiIcons.FiDownload;
@@ -33,6 +32,7 @@ export default function Step7Summary() {
   const t = useTranslations('calculator');
   const { summary, calculateSummary, team, projectName } = useCalculatorStore();
   const hasTrackedFinished = useRef(false);
+  const [exporting, setExporting] = useState(false);
 
   useEffect(() => {
     calculateSummary();
@@ -54,13 +54,17 @@ export default function Step7Summary() {
     );
   }
 
-  const handleExportPDF = () => {
+  const handleExportPDF = async () => {
+    setExporting(true);
     try {
       const projectTitle = projectName || t('summary.defaultProjectName');
+      const { exportToPDF } = await import('@/utils/exportPDF');
       exportToPDF(summary, projectTitle);
     } catch (error) {
       console.error('Error exporting PDF:', error);
       alert(t('summary.pdfError'));
+    } finally {
+      setExporting(false);
     }
   };
 
@@ -108,7 +112,7 @@ export default function Step7Summary() {
         </div>
 
         <div className="flex flex-wrap gap-3 mt-4 sm:mt-6 pt-4 sm:pt-6 border-t border-primary-500">
-          <button onClick={handleExportPDF} className="bg-white text-jira-blue px-4 sm:px-5 py-2 sm:py-2.5 rounded font-medium hover:bg-gray-50 transition-all shadow-jira flex items-center justify-center space-x-2 w-full sm:w-auto text-sm sm:text-base">
+          <button onClick={handleExportPDF} disabled={exporting} aria-busy={exporting} className="bg-white text-jira-blue px-4 sm:px-5 py-2 sm:py-2.5 rounded font-medium hover:bg-gray-50 transition-all shadow-jira flex items-center justify-center space-x-2 w-full sm:w-auto text-sm sm:text-base disabled:opacity-70">
             <FiDownload />
             <span>{t('summary.downloadPdf')}</span>
           </button>

@@ -19,6 +19,11 @@ export type Locale = (typeof locales)[number];
 
 export const defaultLocale: Locale = 'en';
 
+export function localePath(locale: Locale, path = ''): string {
+  const clean = path === '/' ? '' : path;
+  return locale === defaultLocale ? clean || '/' : `/${locale}${clean}`;
+}
+
 // Locales that are indexable + listed in the sitemap/hreflang.
 // Full rollout: all locales are indexed. To pull a locale back to noindex (and out
 // of the sitemap/hreflang), remove its code from this list — that's the only change.
@@ -48,4 +53,9 @@ export const routing = defineRouting({
   defaultLocale,
   // English served at `/` (no prefix); every other locale prefixed: /pl, /es, …
   localePrefix: 'as-needed',
+  // A shared or indexed URL always opens the language in its path.
+  localeDetection: false,
+  localeCookie: false,
+  // Page metadata and the sitemap know which localized routes are indexable.
+  alternateLinks: false,
 });

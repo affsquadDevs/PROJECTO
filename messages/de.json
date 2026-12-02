@@ -681,10 +681,10 @@
   },
   "blogIndex": {
     "heading": "Blog",
-    "costEstimate": "Cost Estimate",
-    "readMore": "Read more",
-    "previous": "Previous",
-    "next": "Next",
-    "pageInfo": "Page {current} of {total}"
+    "costEstimate": "Kostenschätzung",
+    "readMore": "Weiterlesen",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "pageInfo": "Seite {current} von {total}"
   }
 }
