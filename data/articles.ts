@@ -21,6 +21,12 @@ export function articleDateToIso(date: string): string {
 
 export const articles: Article[] = [
   {
+    slug: 'offline-navigation-rerouting-estimate',
+    title: 'How to Estimate Offline Rerouting for a Navigation App',
+    date: '07/12/2026',
+    excerpt: 'Scope offline maps, saved routes and on-device rerouting. Use a worked estimate and field tests to price offline navigation for one service area.',
+  },
+  {
     slug: 'about-us',
     title: 'About Us',
     date: '29/12/2025',
