@@ -1,6 +1,8 @@
-# Projekto - Development Cost Calculator
+# Projecto - Development Cost Calculator
 
 Professional web application for estimating cost and time for web and mobile project development.
+
+[Try the live Projecto calculator](https://projecto-calculator.com/calculator?utm_source=github&utm_medium=referral&utm_campaign=smm_projecto_readme_20261211). Start from a project template or enter your own team rates, then adjust the scope to see how it affects the estimate.
 
 ## Features
 
