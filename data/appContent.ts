@@ -1,6 +1,7 @@
 export interface ContentSection {
   heading: string;
   paragraphs: string[];
+  calculatorLinkLabel?: string;
 }
 
 export const appContent: Record<string, ContentSection[]> = {
@@ -16,12 +17,13 @@ export const appContent: Record<string, ContentSection[]> = {
       ],
     },
     {
-      heading: 'Why Build a Ride-Hailing App in 2025?',
+      heading: 'How to Scope and Estimate a Ride-Hailing Pilot',
       paragraphs: [
-        'The global ride-hailing market was valued at approximately $85 billion in 2023 and is projected to exceed $185 billion by 2028, growing at a compound annual rate of over 16%. While Uber and Lyft dominate North America, significant white-space exists in regional and niche markets. In many cities across Southeast Asia, Africa, Latin America, and Eastern Europe, local ride-hailing apps have successfully competed against global giants by offering better driver earnings, localized payment methods, and deeper knowledge of local traffic and regulations. Building a geographically focused ride-hailing platform for an underserved market remains one of the most viable opportunities in the on-demand economy.',
-        'Beyond geographic expansion, niche ride-hailing applications are opening new market segments with lower competition. Medical transport apps connect patients with drivers certified in non-emergency medical transport. Corporate fleet apps manage employee commutes for enterprises that need reporting and cost control. Luxury car services offer premium rides with high-end vehicles and professional chauffeurs. Student transport platforms give parents tracked, scheduled transportation for their children. Each of these niches has significantly lower competition than the general ride-hailing market, making customer acquisition more affordable and sustainable without competing head-to-head against billion-dollar incumbents with massive marketing budgets.',
-        'The most important step before building is validating your unit economics and geographic focus. The fundamental challenge in ride-hailing is achieving liquidity — having enough active drivers and riders in the same area at the same time to keep wait times under five minutes. This requires a clear launch market strategy and a plan to simultaneously onboard drivers and passengers before going live. Using the Projecto development cost calculator, you can model different team configurations and MVP scopes to align your product roadmap with your available budget before committing to a full development cycle.',
+        'Start with one service area and one trip flow. For example, a dispatcher could assign a driver manually while riders request a pickup and see the pickup point on a map. Before sizing automated matching, check how many drivers you can recruit for the pilot and what pickup times they can cover.',
+        'To estimate the pickup map, open the calculator and add one Frontend Developer at $60 per hour and one Backend Developer at $80 per hour in Team & Rates. In Features, open Media and select Maps/Geolocation. Leave the feature hours and the React, Node.js, and PostgreSQL stack at their defaults.',
+        'In Results, look for Maps/Geolocation under Breakdown by Features. The example uses 14 frontend hours and 10 backend hours for $1,640 in development labor. Use that line item to test your own rates and hours. Budget separately for dispatch, live driver tracking, testing, and recurring map service fees when assessing the pilot.',
       ],
+      calculatorLinkLabel: 'Try the pickup map estimate in the calculator',
     },
     {
       heading: 'Recommended Tech Stack for an Uber-Like App',
