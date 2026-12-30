@@ -21,6 +21,12 @@ export function articleDateToIso(date: string): string {
 
 export const articles: Article[] = [
   {
+    slug: 'technical-proof-of-concept-budget',
+    title: 'How to Budget a Technical Proof of Concept Before You Build',
+    date: '28/12/2026',
+    excerpt: 'Set a $600 cap for a payment integration test, define pass and fail criteria, and see how a lost shipment confirmation changes the build estimate by $960.',
+  },
+  {
     slug: 'offline-navigation-rerouting-estimate',
     title: 'How to Estimate Offline Rerouting for a Navigation App',
     date: '07/12/2026',
