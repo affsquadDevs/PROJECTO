@@ -180,6 +180,11 @@ export default async function CostToBuildPage({
                 <h2 id={`sh-${i}`} className="text-2xl sm:text-3xl font-bold text-jira-darkBlue mb-5">{section.heading}</h2>
                 <div className="space-y-4">
                   {section.paragraphs.map((p, j) => (<p key={j} className="text-jira-textSecondary leading-relaxed text-base">{p}</p>))}
+                  {section.calculatorLinkLabel && (
+                    <Link href="/calculator" className="btn-primary inline-flex items-center">
+                      {section.calculatorLinkLabel}
+                    </Link>
+                  )}
                 </div>
               </section>
             ))}
